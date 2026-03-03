@@ -1,0 +1,60 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication1.ProductWindow"
+        Background="Gray"
+        x:CompileBindings="False"
+        Title="Окно продуктов">
+    <Grid ColumnDefinitions="*,*,*,*"
+          RowDefinitions="*,*,*,*"
+          ShowGridLines="False">
+
+        <TextBox VerticalAlignment="Center"
+                 Name="SearchBox"
+                 Watermark="Введите для поиска"
+                 KeyUp="SearchBox_KeyUp">
+			
+        </TextBox>
+
+        <ComboBox Grid.Column="1"
+                  HorizontalAlignment="Stretch"
+                  PlaceholderText="Выберите для сортировки"
+                  Name="SortBox"
+                  SelectionChanged="SortBox_SelectionChanged">
+			<ComboBoxItem>По возрастанию</ComboBoxItem>
+            <ComboBoxItem>По убыванию</ComboBoxItem>
+        </ComboBox>
+
+          <ComboBox Grid.Column="2"
+                  HorizontalAlignment="Stretch"
+                  PlaceholderText="Выберите для фильтрации"
+                  Name="FilterBox"
+                  SelectionChanged="SortBox_SelectionChanged">
+          
+			
+        </ComboBox>
+		<ListBox Grid.Row="1"
+                 Grid.RowSpan="2"
+                 Grid.Column="1"
+                 Grid.ColumnSpan="2"
+                 Name="ListProduct"
+                 SelectionChanged="ListProduct_SelectionChanged">
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<StackPanel>
+						<TextBlock Text="{Binding Nameproduct}"></TextBlock>
+                        	<TextBlock Text="{Binding Cost}"></TextBlock>
+                        	<TextBlock Text="{Binding IdmanufacturerNavigation.Namemanufacturer}"></TextBlock>
+                            <Button Tag="{Binding Idproduct}" Content="Удалить" Background="Red" Click="Button_Click"></Button>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Grid.Row="3"
+                Content="Добавить продукт"
+                Click="Button_Click_1"></Button>
+    </Grid>
+</Window>

@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:AvaloniaApplication1.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication1.AddAndEditWindow"
+        x:DataType="vm:Product"
+        Title="AddAndEditWindow">
+ 
+		<StackPanel>
+						<TextBox Text="{Binding Nameproduct}"></TextBox>
+                        	<TextBox Text="{Binding Cost}"></TextBox>
+                            <ComboBox Name="BoxManufacturer"></ComboBox>
+
+                            <DatePicker Name="DateProdPicker"></DatePicker>
+           
+                            <Button  Name="ButtonSave" Background="Purple" ></Button>
+                    </StackPanel>
+   
+</Window>
